@@ -1,5 +1,13 @@
 # Fahim Foysal: personal portfolio
 
+**Live site: [fahimfoysal.netlify.app](https://fahimfoysal.netlify.app/)**
+
+[![Netlify](https://img.shields.io/badge/Netlify-live-00C7B7?logo=netlify&logoColor=white)](https://fahimfoysal.netlify.app/)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0F172A?logo=tailwindcss&logoColor=38BDF8)
+
 The personal site of **Fahim Foysal**: AI researcher, machine learning engineer and software developer
 (TriModal AI Lab, North South University).
 
@@ -56,7 +64,7 @@ npm run build
 
 ## Deploy on Netlify
 
-The site is deployed on Netlify from this repository. Every push to `main` triggers a new deploy.
+The site is live at [fahimfoysal.netlify.app](https://fahimfoysal.netlify.app/) and deploys from this repository. Every push to `main` triggers a new deploy.
 
 - Netlify detects Next.js and installs its adapter automatically. `netlify.toml` only pins the build
   command (`npm run build`) and Node 22.
