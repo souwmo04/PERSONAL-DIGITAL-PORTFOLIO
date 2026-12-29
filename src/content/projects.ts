@@ -267,7 +267,7 @@ export const projects: Project[] = [
     ],
     contributions: [
       "My part: the explorer agent and the simulation loop, including policy-based action selection, stochastic movement and mission tracking.",
-      "Teammates: Shakil Ahmed (terrain, MDP core, integration), Shefa Tabassum (visualisation, demo) and Tanvir Ahmed (experiments, baselines).",
+      "My teammates built the terrain generator and MDP core, the visualisation, and the experiments.",
     ],
     evaluation:
       "Averaged over 20 generated terrains with static hazards, the MDP agent survived 60% of missions, against 30% for a greedy baseline and 15% for a random one. It entered 1.9 hazards per mission against 9.0 for greedy, and was the only agent with a positive average reward (42.0). Greedy covered more ground: 29.3% against 13.9%.",
