@@ -106,6 +106,14 @@ export const manuscripts: Manuscript[] = [
   },
   {
     title:
+      "DashLens: Two Training Steps Let Small Vision-Language Models Operate Interactive Dashboards on a Single Consumer GPU",
+    shortTitle: "DashLens",
+    area: "Vision-language models · GUI agents · Efficient training",
+    status: "In preparation",
+    venue: "ACL 2027 (short paper)",
+  },
+  {
+    title:
       "FENRIX at SlavicNLP 2027: Translation-Consistency Training for Cross-Lingual Disinformation Detection",
     shortTitle: "FENRIX · SlavicNLP",
     area: "Disinformation · Cross-lingual NLP",
