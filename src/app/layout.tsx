@@ -103,12 +103,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geist.variable} ${geistMono.variable} ${sora.variable} ${bengali.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        {/* Runs before first paint: skip the loader for returning visitors and reduced motion. */}
-        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
-      </head>
       {/* suppressHydrationWarning: extensions such as Grammarly add attributes to <body> before React loads. */}
       <body className="grain min-h-dvh" suppressHydrationWarning>
+        {/* Keep this first in <body>, not in <head>: Netlify adds a line break to <head>, and React
+            cannot hydrate an element there past it. It then rebuilds the page and replays the loader. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
         <div id="top" aria-hidden />
         <a
           href="#main"
