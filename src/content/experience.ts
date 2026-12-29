@@ -56,7 +56,7 @@ export const timeline: TimelineEntry[] = [
     title: "BSc in Computer Science & Engineering",
     org: "North South University, Bangladesh",
     detail:
-      "Coursework includes Machine Learning (CSE445), Pattern Recognition & Neural Networks (CSE465), Linear Algebra, Probability & Statistics, and the Design & Analysis of Algorithms.",
+      "Coursework includes Artificial Intelligence (CSE440), Machine Learning (CSE445), Pattern Recognition & Neural Networks (CSE465), Computer Vision (CSE468), Linear Algebra, Probability & Statistics, and the Design & Analysis of Algorithms.",
     kind: "education",
   },
   {
@@ -94,7 +94,7 @@ export const achievements: Achievement[] = [
     rank: "Champion",
     rankNote: "1st place",
     event: "Generative AI Hackathon with IBM Granite",
-    scope: "Organised by lablab.ai",
+    scope: "Organised by IBM",
   },
   {
     year: "2025",
@@ -115,8 +115,8 @@ export const achievements: Achievement[] = [
   },
   {
     year: "2026",
-    rank: "Top 10",
-    rankNote: "Finalist",
+    rank: "5th",
+    rankNote: "Place",
     event: "CyberFrames",
     scope: "Awarded BDT 30,000",
     team: "Team Five_step_verification",
@@ -144,7 +144,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: "2024",
-    rank: "Top 10",
+    rank: "Top 5",
     rankNote: "Finalist",
     event: "BUET CSE Fest Game Jam",
     scope: "Finalist",
