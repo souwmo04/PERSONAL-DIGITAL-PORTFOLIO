@@ -132,7 +132,7 @@ export const achievements: Achievement[] = [
     year: "2025",
     rank: "Best Ambassador",
     rankNote: "Award",
-    event: "ICAI 2025",
+    event: "1st International Congress on Artificial Intelligence (ICAI 2025)",
     scope: "Ambassador recognition",
   },
   {
