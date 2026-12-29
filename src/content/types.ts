@@ -88,9 +88,12 @@ export type Project = {
   evaluation?: string;
   contributions?: string[];
   stack: string[];
-  visual: ProjectVisual;
+  /** Animated artwork, used wherever the project has no cover or screenshots. */
+  visual?: ProjectVisual;
   /** Card image. Without one, the card shows the animated artwork. */
   cover?: Shot;
+  /** Small label on the cover. Defaults to "Real screenshot". */
+  coverLabel?: string;
   /** Screenshots or result figures placed in /public/projects/<slug>/. */
   screenshots?: Shot[];
   links: {
@@ -118,6 +121,9 @@ export type Manuscript = {
   title: string;
   shortTitle: string;
   area: string;
+  status: "Under review" | "In preparation";
+  /** Where it was submitted, or where it is planned to go. */
+  venue: string;
 };
 
 export type Achievement = {

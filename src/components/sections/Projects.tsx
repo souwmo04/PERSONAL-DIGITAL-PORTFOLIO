@@ -93,12 +93,12 @@ export function Projects() {
                       />
                       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-void/70 via-transparent to-transparent" />
                       <span className="absolute bottom-3 left-3 rounded-full bg-void/70 px-2.5 py-1 text-[0.65rem] uppercase tracking-[0.16em] text-iris backdrop-blur">
-                        Real screenshot
+                        {p.coverLabel ?? "Real screenshot"}
                       </span>
                     </div>
-                  ) : (
+                  ) : p.visual ? (
                     <ProjectArt visual={p.visual} className="aspect-[16/10] border-b border-line" />
-                  )}
+                  ) : null}
                   <div className="flex flex-1 flex-col p-7">
                     <div className="flex items-center justify-between gap-4">
                       <span className="pill !text-[0.625rem]">{p.kind}</span>

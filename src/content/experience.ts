@@ -174,7 +174,7 @@ export const skillGroups: SkillGroup[] = [
     id: "development",
     label: "Development",
     note: "Turning models into products",
-    items: ["React", "Next.js", "FastAPI", "Django", "Node.js", "Flutter", "MongoDB", "MySQL"],
+    items: ["React", "Next.js", "FastAPI", "Django", "Node.js", "Flutter", "React Native", "MongoDB", "MySQL", "SQLite"],
   },
   {
     id: "tools",

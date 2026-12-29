@@ -77,11 +77,11 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <Reveal className="mt-16">
             <Gallery shots={p.screenshots} title={p.title} />
           </Reveal>
-        ) : (
+        ) : p.visual ? (
           <Reveal className="group mt-16 overflow-hidden rounded-[2rem] border border-line">
             <ProjectArt visual={p.visual} className="aspect-[16/9] md:aspect-[21/9]" />
           </Reveal>
-        )}
+        ) : null}
 
         <div className="mt-20 space-y-14">
           {p.problem ? (

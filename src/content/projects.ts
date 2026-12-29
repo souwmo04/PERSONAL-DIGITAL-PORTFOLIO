@@ -89,8 +89,52 @@ export const projects: Project[] = [
     links: { github: "https://github.com/souwmo04/Couple-Care-AI-Rag-Model" },
   },
   {
-    slug: "scanly",
+    slug: "hishab-rakho",
     index: "03",
+    title: "Hishab Rakho",
+    tagline: "Your money, written down. হিসাব রাখো।",
+    description:
+      "A free money notebook for Android in English and Bangla. It works offline, keeps records encrypted on the phone, and backs up to your own Google account.",
+    kind: "Mobile app",
+    category: "Web & Mobile",
+    featured: true,
+    year: "2026",
+    areas: ["Mobile", "Offline-first", "Personal finance", "Privacy"],
+    approach: [
+      "SQLite is the only source of truth, encrypted with SQLCipher, so the app works without internet.",
+      "Amounts are stored as whole poisha, never decimals, so rounding errors can't touch money.",
+      "Wallet balances are always calculated from the ledger, never stored, so an edit or delete can't leave them wrong.",
+      "Foreign keys, checks and triggers in the database reject bad records, such as repaying more than is owed.",
+      "The same data code runs on the phone and in automated tests against real SQLite.",
+    ],
+    features: [
+      { title: "Write a cost in seconds", detail: "Type an amount and save. Category, wallet, date and note are optional." },
+      { title: "Wallets people here use", detail: "Cash, bKash, Nagad, Rocket, bank and card, with transfers between them." },
+      { title: "Who owes whom", detail: "Money lent and borrowed, with part payments and due dates." },
+      { title: "Budgets and insights", detail: "Daily, weekly or monthly limits, with spending by category and by day." },
+      { title: "Private", detail: "PIN lock with fingerprint or face, hidden amounts and no ads." },
+      { title: "Comes back", detail: "Sign in with Google and records return after a reinstall, or use a password-encrypted backup file." },
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "SQLite (SQLCipher)", "Zustand", "Kotlin", "Vitest"],
+    cover: { src: "/projects/hishab-rakho/cover.webp", alt: "Four Hishab Rakho screens: the opening scene, home, insights, and home in Bangla with the dark theme", width: 1600, height: 1000 },
+    coverLabel: "Real screenshots",
+    screenshots: [
+      { src: "/projects/hishab-rakho/home.webp", alt: "Home screen with today's spending, this week's bars and quick-add buttons", width: 540, height: 1205, kind: "mobile", caption: "Home (sample data)" },
+      { src: "/projects/hishab-rakho/insights.webp", alt: "Insights screen with spending by day and by category", width: 540, height: 1205, kind: "mobile", caption: "Insights" },
+      { src: "/projects/hishab-rakho/money.webp", alt: "Wallets screen listing cash, bKash and a bank account with balances", width: 540, height: 1205, kind: "mobile", caption: "Wallets" },
+      { src: "/projects/hishab-rakho/bangla.webp", alt: "Home screen in Bangla with the dark theme", width: 540, height: 1205, kind: "mobile", caption: "Bangla, dark theme" },
+      { src: "/projects/hishab-rakho/guide.webp", alt: "First-open guide: Poisha the coin points at the add button", width: 540, height: 1205, kind: "mobile", caption: "First-open guide" },
+      { src: "/projects/hishab-rakho/opening.webp", alt: "Opening scene: a taka coin as the sun over a river with a sailing boat", width: 540, height: 1205, kind: "mobile", caption: "Opening scene" },
+    ],
+    links: {
+      github: "https://github.com/souwmo04/Hishab_Rakho",
+      demo: "https://github.com/souwmo04/Hishab_Rakho/releases/latest",
+      demoLabel: "Download APK",
+    },
+  },
+  {
+    slug: "scanly",
+    index: "04",
     title: "Scanly",
     tagline: "A free, offline document scanner with Bangla-English OCR.",
     description:
@@ -123,7 +167,7 @@ export const projects: Project[] = [
   },
   {
     slug: "flameguard-ai",
-    index: "04",
+    index: "05",
     title: "FlameGuard AI",
     tagline: "Fire-safety intelligence from NASA microgravity combustion experiments.",
     description:
@@ -160,7 +204,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biteatlas",
-    index: "05",
+    index: "06",
     title: "BiteAtlas",
     tagline: "How much of Dhaka have you tasted?",
     description:
@@ -194,8 +238,53 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "volcanic-mdp-explorer",
+    index: "07",
+    title: "Volcanic Terrain Explorer",
+    tagline: "Teaching a rover when a risk is worth taking.",
+    description:
+      "An autonomous agent that explores hazardous volcanic terrain using a Markov Decision Process, balancing safety against scientific reward. Team project (4 people) for CSE440 (Artificial Intelligence) at NSU.",
+    kind: "AI planning",
+    category: "Applied AI",
+    featured: true,
+    year: "2026",
+    areas: ["Markov Decision Processes", "Planning under uncertainty", "Autonomous agents", "Simulation"],
+    problem:
+      "Volcanic terrain is too dangerous for people, and a rover on loose ash can't be sure a move will go where it was told. Every step trades scientific value against the risk of losing the robot.",
+    approach: [
+      "The terrain is a generated grid of safe ground, lava, craters, gas, rock, science points and a base station.",
+      "Movement is uncertain: a move goes as intended 75% of the time, slips sideways 20% and stalls 5%.",
+      "Value iteration finds the best action for every walkable cell.",
+      "Each science sample can be collected only once, and the agent re-plans after every collection.",
+      "Gas clouds drift and lava spreads during the mission, and the agent re-plans whenever the terrain changes.",
+    ],
+    pipeline: [
+      { label: "Terrain", detail: "Generated volcanic grid" },
+      { label: "Model", detail: "States, actions, rewards, slip" },
+      { label: "Plan", detail: "Value iteration" },
+      { label: "Explore", detail: "Agent moves and collects" },
+      { label: "Re-plan", detail: "After samples and hazards" },
+    ],
+    contributions: [
+      "My part: the explorer agent and the simulation loop, including policy-based action selection, stochastic movement and mission tracking.",
+      "Teammates: Shakil Ahmed (terrain, MDP core, integration), Shefa Tabassum (visualisation, demo) and Tanvir Ahmed (experiments, baselines).",
+    ],
+    evaluation:
+      "Averaged over 20 generated terrains with static hazards, the MDP agent survived 60% of missions, against 30% for a greedy baseline and 15% for a random one. It entered 1.9 hazards per mission against 9.0 for greedy, and was the only agent with a positive average reward (42.0). Greedy covered more ground: 29.3% against 13.9%.",
+    stack: ["Python", "NumPy", "Pandas", "Matplotlib", "unittest"],
+    cover: { src: "/projects/volcanic-mdp-explorer/poster.webp", alt: "Project poster: an illustrated rover planning a path between lava flows", width: 1448, height: 1086 },
+    coverLabel: "Project poster",
+    screenshots: [
+      { src: "/projects/volcanic-mdp-explorer/mission-map.webp", alt: "Terrain grid with the path the agent took from the base and the two science samples it collected", width: 953, height: 695, kind: "figure", caption: "The path the agent took (seed 42)" },
+      { src: "/projects/volcanic-mdp-explorer/policy-map.webp", alt: "Terrain grid with an arrow in every walkable cell showing the best action", width: 949, height: 859, kind: "figure", caption: "Value-iteration policy" },
+      { src: "/projects/volcanic-mdp-explorer/performance.webp", alt: "Bar charts comparing MDP, greedy and random agents on reward, coverage, hazards entered and survival rate", width: 1200, height: 960, kind: "figure", caption: "MDP vs greedy vs random, 20 terrains" },
+      { src: "/projects/volcanic-mdp-explorer/poster.webp", alt: "Project poster with an illustrated rover on volcanic ground", width: 1448, height: 1086, caption: "Project poster (illustration)" },
+    ],
+    links: { github: "https://github.com/MRSHAKILS/Autonomous-Volcanic-Terrain-Exploration-Using-Markov-Decision-Process" },
+  },
+  {
     slug: "meditalk-ai",
-    index: "06",
+    index: "08",
     title: "Meditalk AI",
     tagline: "A medical pre-diagnosis assistant you can talk to.",
     description:
@@ -224,7 +313,7 @@ export const projects: Project[] = [
   },
   {
     slug: "weatherlens",
-    index: "07",
+    index: "09",
     title: "WeatherLens",
     tagline: "Weather, understood.",
     description:
@@ -246,7 +335,7 @@ export const projects: Project[] = [
   },
   {
     slug: "speech-accent-recognition",
-    index: "08",
+    index: "10",
     title: "Speech Accent Recognition",
     tagline: "Which region is this speaker from?",
     description:
@@ -274,10 +363,10 @@ export const projects: Project[] = [
   },
   {
     slug: "spectralusc",
-    index: "09",
+    index: "11",
     title: "SpectraLUSC",
-    tagline: "An Efficient and Explainable Hyperspectral Framework for Pixel-Level Lung Squamous Cell Carcinoma Classification",
-    description: "Research manuscript on explainable, pixel-level classification of lung squamous cell carcinoma in hyperspectral images.",
+    tagline: "An Efficient Hyperspectral Deep Learning Framework for Pixel-Level Lung Tumor Classification",
+    description: "Research manuscript on pixel-level classification of lung squamous cell carcinoma in hyperspectral images. Submitted to QPAIN 2027 and under review.",
     kind: "Research manuscript",
     category: "Research",
     areas: ["Medical imaging", "Hyperspectral imaging", "Explainable AI"],
@@ -287,7 +376,7 @@ export const projects: Project[] = [
   },
   {
     slug: "meeting-automation-agent",
-    index: "10",
+    index: "12",
     title: "Meeting Automation Agent",
     tagline: "Join the meeting, take the notes, write the report.",
     description:
@@ -306,7 +395,7 @@ export const projects: Project[] = [
   },
   {
     slug: "car-buying-javafx",
-    index: "11",
+    index: "13",
     title: "Car Buying Platform",
     tagline: "A JavaFX desktop storefront for cars.",
     description:
