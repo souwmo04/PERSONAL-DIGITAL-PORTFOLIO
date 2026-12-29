@@ -18,7 +18,7 @@ export const timeline: TimelineEntry[] = [
     tags: ["PyTorch", "Multimodal AI", "VLMs", "NLP", "Benchmarking"],
   },
   {
-    period: "Ongoing",
+    period: "Jan 2026 – Present",
     title: "Freelance Software Developer",
     org: "Agency projects",
     detail:
@@ -176,7 +176,7 @@ export const skillGroups: SkillGroup[] = [
     id: "ml",
     label: "AI & Machine Learning",
     note: "Building and training models",
-    items: ["PyTorch", "TensorFlow", "Hugging Face", "Scikit-learn", "NumPy", "Pandas"],
+    items: ["PyTorch", "TensorFlow", "Hugging Face", "Scikit-learn", "NumPy", "Pandas", "Matplotlib"],
   },
   {
     id: "research",
@@ -188,12 +188,12 @@ export const skillGroups: SkillGroup[] = [
     id: "development",
     label: "Development",
     note: "Turning models into products",
-    items: ["React", "Next.js", "FastAPI", "Django", "Node.js", "Flutter", "React Native", "MongoDB", "MySQL", "SQLite"],
+    items: ["HTML", "CSS", "React", "Next.js", "FastAPI", "Django", "Node.js", "Flutter", "React Native", "MongoDB", "MySQL", "SQLite"],
   },
   {
     id: "tools",
     label: "Tools",
     note: "Everyday environment",
-    items: ["Git", "GitHub", "Docker", "Linux", "Jupyter", "Google Colab", "Selenium"],
+    items: ["Git", "GitHub", "GitHub Actions", "Docker", "Linux", "Jupyter", "Google Colab", "Selenium"],
   },
 ];

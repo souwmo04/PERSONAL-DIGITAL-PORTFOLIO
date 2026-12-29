@@ -115,7 +115,7 @@ export const projects: Project[] = [
       { title: "Private", detail: "PIN lock with fingerprint or face, hidden amounts and no ads." },
       { title: "Comes back", detail: "Sign in with Google and records return after a reinstall, or use a password-encrypted backup file." },
     ],
-    stack: ["React Native", "Expo", "TypeScript", "SQLite (SQLCipher)", "Zustand", "Kotlin", "Vitest"],
+    stack: ["React Native", "Expo", "TypeScript", "SQLite (SQLCipher)", "Zustand", "Vitest"],
     cover: { src: "/projects/hishab-rakho/cover.webp", alt: "Four Hishab Rakho screens: the opening scene, home, insights, and home in Bangla with the dark theme", width: 1600, height: 1000 },
     coverLabel: "Real screenshots",
     screenshots: [
