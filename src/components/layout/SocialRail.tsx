@@ -5,7 +5,7 @@ import { BookOpen, GraduationCap, Mail } from "lucide-react";
 import { site } from "@/content/site";
 import { BehanceIcon, GithubIcon, LeetcodeIcon, LinkedinIcon, OrcidIcon } from "@/components/ui/BrandIcons";
 
-/** Fixed vertical icon rail on the left edge (desktop only). */
+/** Fixed vertical icon rail on the left edge (wide screens only, so it never covers the page text). */
 export function SocialRail() {
   const items = [
     { label: "GitHub", href: site.social.github, Icon: GithubIcon },
@@ -21,7 +21,7 @@ export function SocialRail() {
   return (
     <motion.aside
       aria-label="Social links"
-      className="fixed bottom-0 left-6 z-40 hidden flex-col items-center gap-5 xl:flex"
+      className="fixed bottom-0 left-6 z-40 hidden flex-col items-center gap-5 min-[1440px]:flex"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 2.2, duration: 1, ease: [0.16, 1, 0.3, 1] }}
