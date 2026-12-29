@@ -110,11 +110,14 @@ export default function CvPage() {
           </ol>
         </Section>
 
-        <Section title="Manuscripts">
+        <Section title="Ongoing papers">
           <ul className="space-y-2">
             {manuscripts.map((m) => (
               <li key={m.title} className="text-sm leading-relaxed">
                 <em>{m.title}</em>
+                <span className="print-dim block text-dim">
+                  {m.status === "Under review" ? "Under review, submitted to" : "In preparation for"} {m.venue}
+                </span>
               </li>
             ))}
           </ul>
@@ -123,7 +126,7 @@ export default function CvPage() {
         <Section title="Projects">
           <ul className="space-y-3">
             {projects
-              .filter((p) => p.slug !== "spectralusc") // listed under Manuscripts
+              .filter((p) => p.slug !== "spectralusc") // listed under Ongoing papers
               .map((p) => (
               <li key={p.slug} className="text-sm leading-relaxed">
                 <span className="font-medium">{p.title}</span>: {p.description}{" "}

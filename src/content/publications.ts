@@ -82,12 +82,58 @@ export const researchInterests = [
   { name: "Accessible AI Systems", note: "for people technology leaves out" },
 ];
 
-/** Manuscripts that are not published. Only the title is shown. */
+/**
+ * Papers that are not published yet. Only the title, topic, status and venue
+ * are shown: several are under anonymous review, so keep abstracts, results and
+ * code links out of here until a decision is public.
+ */
 export const manuscripts: Manuscript[] = [
   {
     title:
-      "SpectraLUSC: An Efficient and Explainable Hyperspectral Framework for Pixel-Level Lung Squamous Cell Carcinoma Classification",
+      "PRECEPT: Memory-Driven Multi-Agent Reasoning for Reliable Medical Question Answering in English and Bangla",
+    shortTitle: "PRECEPT",
+    area: "Medical QA · Multi-agent LLMs · Bangla",
+    status: "Under review",
+    venue: "NAACL 2027",
+  },
+  {
+    title:
+      "SpectraLUSC: An Efficient Hyperspectral Deep Learning Framework for Pixel-Level Lung Tumor Classification",
     shortTitle: "SpectraLUSC",
     area: "Medical imaging · Hyperspectral · Explainable AI",
+    status: "Under review",
+    venue: "QPAIN 2027",
+  },
+  {
+    title:
+      "FENRIX at SlavicNLP 2027: Translation-Consistency Training for Cross-Lingual Disinformation Detection",
+    shortTitle: "FENRIX · SlavicNLP",
+    area: "Disinformation · Cross-lingual NLP",
+    status: "In preparation",
+    venue: "Slavic NLP Workshop, EACL 2027",
+  },
+  {
+    title:
+      "FENRIX at SemEval-2027 Task 6: Agreeing on What Was Heard and What Was Seen",
+    shortTitle: "FENRIX · SemEval",
+    area: "Multimodal AI · Shared task",
+    status: "In preparation",
+    venue: "SemEval-2027, ACL 2027",
+  },
+  {
+    title:
+      "From 0.97 to 0.67: Why Multilingual Detectors of LLM-Generated Text Fail Under Distribution Shift",
+    shortTitle: "LLM-text detection",
+    area: "LLM-generated text · Robustness",
+    status: "In preparation",
+    venue: "AIGCTrustDetect Workshop, COLING 2027",
+  },
+  {
+    title:
+      "Reading the Whole Prompt: Window Pooling and Small-LLM Ensembles for Adversarial Prompt Detection in Code-Mixed Text",
+    shortTitle: "Adversarial prompts",
+    area: "LLM safety · Code-mixed text",
+    status: "In preparation",
+    venue: "LangCode Workshop, NAACL 2027",
   },
 ];

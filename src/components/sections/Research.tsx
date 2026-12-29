@@ -15,7 +15,7 @@ export function Research() {
           eyebrow="Research & publications"
           title="Research"
           accent="papers"
-          lead="Published work, with author order, venue and numbers copied from the official record."
+          lead="Published work, with author order, venue and numbers copied from the official record, and the papers I'm working on now."
         />
 
         <div className="mt-16 space-y-8">
@@ -29,14 +29,22 @@ export function Research() {
         {manuscripts.length ? (
           <div className="mt-8">
             <Reveal>
-              <h3 className="eyebrow text-faint">Manuscripts</h3>
+              <h3 className="eyebrow text-faint">Ongoing papers</h3>
             </Reveal>
             <ul className="mt-4 space-y-3">
               {manuscripts.map((m) => (
                 <Reveal as="li" key={m.title}>
                   <div className="flex flex-col gap-3 rounded-2xl glass p-6 md:flex-row md:items-center md:justify-between md:gap-10">
-                    <p className="font-display text-[1.1rem] font-semibold leading-snug">{m.title}</p>
-                    <span className="chip shrink-0">{m.area}</span>
+                    <div>
+                      <p className="font-display text-[1.1rem] font-semibold leading-snug">{m.title}</p>
+                      <p className="mt-2 text-sm text-dim">{m.area}</p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2 md:max-w-[17rem] md:flex-col md:items-end">
+                      <span className="pill !text-[0.625rem]">{m.status}</span>
+                      <span className="text-sm text-dim md:text-right">
+                        {m.status === "Under review" ? "Submitted to" : "For"} {m.venue}
+                      </span>
+                    </div>
                   </div>
                 </Reveal>
               ))}
