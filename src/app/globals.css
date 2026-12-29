@@ -116,10 +116,18 @@ body {
     box-shadow 0.5s var(--ease-out-expo),
     border-color 0.4s;
   will-change: transform;
+  /* Resting neon rim: a faint tube of light around every card. */
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-violet) 12%, transparent),
+    0 0 30px -10px color-mix(in oklab, var(--color-violet) 45%, transparent);
 }
 .fx-card:hover {
   --lift: -6px;
-  box-shadow: 0 34px 70px -34px color-mix(in oklab, var(--color-violet) 60%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-violet) 45%, transparent),
+    0 0 22px -2px color-mix(in oklab, var(--color-violet) 50%, transparent),
+    0 0 70px -10px color-mix(in oklab, var(--color-violet-deep) 75%, transparent),
+    0 34px 70px -34px color-mix(in oklab, var(--color-violet) 60%, transparent);
 }
 .fx-card::before {
   content: "";
@@ -132,8 +140,9 @@ body {
     from var(--fx-angle),
     transparent 0 58%,
     var(--color-violet) 72%,
-    var(--color-iris) 80%,
-    transparent 92%
+    var(--color-iris) 79%,
+    var(--color-aqua) 85%,
+    transparent 94%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -143,11 +152,14 @@ body {
   opacity: 0;
   transition: opacity 0.4s;
   animation: fx-spin 3.5s linear infinite;
+  /* Only spins while visible; otherwise every card on the page repaints all the time. */
+  animation-play-state: paused;
   pointer-events: none;
 }
 .fx-card:hover::before,
 .fx-card:focus-within::before {
   opacity: 1;
+  animation-play-state: running;
 }
 @media (prefers-reduced-motion: reduce) {
   .fx-card {
@@ -156,6 +168,58 @@ body {
   .fx-card::before {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------------
+   Neon — violet tubes with a hint of aqua. Glow is for headings, edges
+   and controls only; body text stays plain so it is easy to read.
+   Only opacity and transform animate, so it stays smooth.
+   ------------------------------------------------------------------ */
+/* Gradient text is transparent, so the glow is a drop-shadow, not a text-shadow.
+   Sized in em so it always fits inside the 0.45em heading mask (LineReveal). */
+.neon-text {
+  filter: drop-shadow(0 0 0.12em color-mix(in oklab, var(--color-violet) 55%, transparent))
+    drop-shadow(0 0 0.38em color-mix(in oklab, var(--color-violet-deep) 70%, transparent));
+}
+.neon-icon {
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--color-violet) 80%, transparent));
+}
+/* Slow pulse for a glow layer that sits behind something. */
+@keyframes neon-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.neon-breathe {
+  animation: neon-breathe 5s ease-in-out infinite;
+}
+/* A multi-colour halo behind a frame (portrait). Static: its wrapper breathes using opacity only. */
+.neon-ring {
+  background: conic-gradient(
+    from 210deg,
+    var(--color-violet-deep),
+    var(--color-violet),
+    var(--color-aqua),
+    var(--color-violet-deep),
+    var(--color-iris),
+    var(--color-violet-deep)
+  );
+}
+/* Unlit-to-lit sign lettering (footer wordmark). */
+.neon-sign {
+  color: color-mix(in oklab, var(--color-violet) 62%, var(--color-void));
+  filter: drop-shadow(0 0 0.08em color-mix(in oklab, var(--color-violet) 60%, transparent))
+    drop-shadow(0 0 0.4em var(--color-violet-deep));
+}
+/* Thin glowing line. */
+.neon-line {
+  box-shadow:
+    0 0 8px color-mix(in oklab, var(--color-violet) 90%, transparent),
+    0 0 22px color-mix(in oklab, var(--color-violet-deep) 80%, transparent);
 }
 
 /* Loader: hidden before first paint for returning visitors; page locked while it plays. */
@@ -238,6 +302,9 @@ html.has-cursor button {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-iris);
+  box-shadow:
+    0 0 16px -4px color-mix(in oklab, var(--color-violet) 55%, transparent),
+    inset 0 0 12px -4px color-mix(in oklab, var(--color-violet) 45%, transparent);
 }
 
 @utility chip {
@@ -283,10 +350,24 @@ html.has-cursor button {
     size: A4;
     margin: 14mm;
   }
+  /* Light canvas, so the page margins are white too. */
+  :root {
+    color-scheme: light;
+  }
+  a[href="#main"] {
+    display: none !important;
+  }
   html,
   body {
     background: white !important;
     color: #111 !important;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
   }
   .grain::after,
   .no-print {

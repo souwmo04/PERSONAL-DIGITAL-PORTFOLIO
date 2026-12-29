@@ -41,6 +41,9 @@ export function PortraitCard({ className = "" }: { className?: string }) {
         className="relative rounded-[2rem] bg-gradient-to-br from-iris/60 via-violet-deep/40 to-aqua/30 p-px shadow-[0_30px_80px_-30px_color-mix(in_oklab,_var(--color-violet-deep)_60%,_transparent)]"
       >
         <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-violet-deep/25 blur-3xl" />
+        <div aria-hidden className="neon-breathe absolute -inset-1 -z-10">
+          <div className="neon-ring size-full rounded-[2.25rem] blur-lg" />
+        </div>
         <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-night">
           <Image
             src="/images/fahim-foysal-photo.jpg"

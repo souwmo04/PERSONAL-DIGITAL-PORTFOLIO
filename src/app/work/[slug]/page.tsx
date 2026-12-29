@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <span className="font-mono text-xs text-dim">Project {p.index}</span>
           </div>
           <h1 className="heading-xl mt-6 text-[clamp(3.25rem,10vw,8rem)]">
-            <BlurChars text={p.title} className="text-gradient" />
+            <BlurChars text={p.title} className="text-gradient neon-text" />
           </h1>
           <Reveal delay={0.25}>
             <p className="font-display mt-6 max-w-3xl text-[clamp(1.3rem,2.6vw,2rem)] leading-snug text-text/90">{p.tagline}</p>

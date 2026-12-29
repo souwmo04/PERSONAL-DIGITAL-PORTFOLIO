@@ -40,7 +40,7 @@ export function Experience() {
           <motion.div
             aria-hidden
             style={{ scaleY: fill }}
-            className="absolute bottom-0 left-4 top-0 w-px origin-top bg-gradient-to-b from-iris via-violet to-violet-deep shadow-[0_0_12px_color-mix(in_oklab,_var(--color-violet)_80%,_transparent)] md:left-1/2 md:-translate-x-1/2"
+            className="absolute bottom-0 left-4 top-0 w-px origin-top bg-gradient-to-b from-iris via-violet to-violet-deep neon-line md:left-1/2 md:-translate-x-1/2"
           />
 
           <ol className="space-y-14 md:space-y-20">

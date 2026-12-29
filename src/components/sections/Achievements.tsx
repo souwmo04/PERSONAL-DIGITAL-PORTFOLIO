@@ -30,12 +30,12 @@ export function Achievements() {
             const inner = (
               <SpotlightCard className="h-full p-7 md:p-9">
                 <div className="flex items-start justify-between gap-6">
-                  <span className="grid size-12 place-items-center rounded-2xl border border-violet/25 bg-violet/10 text-iris">
+                  <span className="grid size-12 place-items-center rounded-2xl border border-violet/40 bg-violet/10 text-iris shadow-[0_0_22px_-4px_var(--color-violet)]">
                     <Icon aria-hidden className="size-5" strokeWidth={1.6} />
                   </span>
                   {a.year ? <span className="font-mono text-xs text-dim">{a.year}</span> : null}
                 </div>
-                <p className="heading-xl mt-8 text-[clamp(2.2rem,4.5vw,3.4rem)] text-gradient">{a.rank}</p>
+                <p className="heading-xl mt-8 text-[clamp(2.2rem,4.5vw,3.4rem)] text-gradient neon-text">{a.rank}</p>
                 <p className="eyebrow mt-2 text-faint">{a.rankNote}</p>
                 <h3 className="font-display mt-6 text-xl font-semibold">{a.event}</h3>
                 <p className="mt-1 text-[0.95rem] text-dim">{a.scope}</p>
@@ -73,7 +73,7 @@ export function Achievements() {
               {more.map((a, i) => (
                 <Reveal as="li" key={a.event + a.rank} delay={(i % 3) * 0.06}>
                   <FxCard className="group flex h-full items-start gap-4 rounded-2xl glass p-5 hover:border-violet/30">
-                    <Star aria-hidden className="mt-0.5 size-4 shrink-0 text-violet transition-transform duration-500 group-hover:rotate-[72deg]" />
+                    <Star aria-hidden className="neon-icon mt-0.5 size-4 shrink-0 text-violet transition-transform duration-500 group-hover:rotate-[72deg]" />
                     <div className="min-w-0">
                       <p className="font-display font-semibold leading-snug">
                         {a.rank} <span className="font-sans font-normal text-dim">{a.rankNote.toLowerCase()}</span>

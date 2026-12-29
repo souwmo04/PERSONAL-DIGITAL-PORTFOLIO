@@ -33,7 +33,7 @@ export function SocialRail() {
           aria-label={label}
           title={label}
           {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-          className="grid size-9 place-items-center rounded-full text-dim transition-all duration-300 hover:-translate-y-1 hover:bg-white/5 hover:text-iris"
+          className="grid size-9 place-items-center rounded-full text-dim transition-all duration-300 hover:-translate-y-1 hover:bg-violet/10 hover:text-iris hover:shadow-[0_0_20px_-2px_var(--color-violet)]"
         >
           <Icon className="size-[18px]" aria-hidden />
         </a>

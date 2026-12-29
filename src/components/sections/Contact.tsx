@@ -20,7 +20,7 @@ export function Contact() {
           <LineReveal
             lines={[
               "Have an interesting problem?",
-              <span key="b" className="text-gradient">
+              <span key="b" className="text-gradient neon-text">
                 Let&rsquo;s explore it together.
               </span>,
             ]}

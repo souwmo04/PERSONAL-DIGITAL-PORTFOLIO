@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="container-page py-12">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="heading-xl text-[clamp(2.5rem,8vw,6rem)] text-white/[0.07]" aria-hidden>
+            <p className="heading-xl neon-sign text-[clamp(2.5rem,8vw,6rem)]" aria-hidden>
               Fahim Foysal
             </p>
             <p className="mt-2 text-sm text-dim">AI researcher &amp; software engineer · {site.location}</p>

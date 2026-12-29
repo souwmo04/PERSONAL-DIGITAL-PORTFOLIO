@@ -37,7 +37,7 @@ export function MagneticButton({ href, children, variant = "glow", className = "
   const look =
     variant === "glow"
       ? "bg-gradient-to-r from-violet-deep via-violet to-iris text-void shadow-[0_0_40px_-8px_color-mix(in_oklab,_var(--color-violet)_80%,_transparent)] hover:shadow-[0_0_60px_-6px_color-mix(in_oklab,_var(--color-violet)_95%,_transparent)]"
-      : "border border-line bg-white/[0.03] text-text hover:border-violet/50 hover:bg-violet/10";
+      : "border border-line bg-white/[0.03] text-text hover:border-violet/70 hover:bg-violet/10 hover:shadow-[0_0_24px_-2px_color-mix(in_oklab,_var(--color-violet)_65%,_transparent),inset_0_0_16px_-6px_var(--color-violet)]";
 
   const content = (
     <motion.span

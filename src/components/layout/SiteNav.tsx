@@ -94,7 +94,7 @@ export function SiteNav() {
                     {isActive ? (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+                        className="absolute inset-0 -z-10 rounded-full bg-violet/10 shadow-[0_0_18px_-4px_var(--color-violet),inset_0_0_0_1px_color-mix(in_oklab,_var(--color-violet)_40%,_transparent)]"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     ) : null}
@@ -108,7 +108,7 @@ export function SiteNav() {
           <div className="flex items-center gap-3">
             <Link
               href={cvHref}
-              className="group hidden items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.78rem] font-medium uppercase tracking-[0.14em] transition-colors hover:border-violet/50 md:flex"
+              className="group hidden items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.78rem] font-medium uppercase tracking-[0.14em] transition-[border-color,box-shadow] duration-300 hover:border-violet/70 hover:shadow-[0_0_22px_-3px_var(--color-violet)] md:flex"
             >
               <RollText text="Resume" />
             </Link>
@@ -130,7 +130,7 @@ export function SiteNav() {
         </nav>
         <motion.div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-violet-deep via-violet to-aqua"
+          className="absolute inset-x-0 bottom-0 neon-line h-px origin-left bg-gradient-to-r from-violet-deep via-violet to-aqua"
           style={{ scaleX: scrollYProgress }}
         />
       </motion.header>

@@ -32,7 +32,7 @@ export function Reveal({ children, className, delay = 0, y = 28, x = 0, blur = t
   );
 }
 
-/** Masked line reveal for headings. */
+/** Masked line reveal for headings. The mask has padding so a neon glow is not cut off at its edge. */
 export function LineReveal({
   lines,
   className,
@@ -47,17 +47,22 @@ export function LineReveal({
   return (
     <span className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
+        // The mask is what gets observed: the line itself starts fully clipped, so it would never count as "in view".
+        <motion.span
+          key={i}
+          className="-m-[0.45em] block overflow-hidden p-[0.45em]"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+        >
           <motion.span
             className="block"
-            initial={{ y: "110%", rotate: 2 }}
-            whileInView={{ y: "0%", rotate: 0 }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+            variants={{ hidden: { y: "165%", rotate: 2 }, show: { y: "0%", rotate: 0 } }}
             transition={{ duration: 1.1, delay: delay + i * stagger, ease: EASE }}
           >
             {line}
           </motion.span>
-        </span>
+        </motion.span>
       ))}
     </span>
   );

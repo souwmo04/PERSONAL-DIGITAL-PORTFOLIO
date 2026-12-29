@@ -29,7 +29,7 @@ export function SectionTitle({
         <LineReveal
           lines={[
             <span key="t">
-              {title} {accent ? <span className="text-gradient">{accent}</span> : null}
+              {title} {accent ? <span className="text-gradient neon-text">{accent}</span> : null}
             </span>,
           ]}
         />
