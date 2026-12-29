@@ -3,6 +3,12 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 
+/*
+ * The server does not know about reduced motion, so its HTML carries the starting transform and
+ * opacity inline, and React keeps them when hydrating. These classes cancel them.
+ */
+const SETTLED = "motion-reduce:!transform-none motion-reduce:!rounded-none motion-reduce:!opacity-100";
+
 /**
  * Wraps a home-page section so it rises into place as you scroll. It starts
  * slightly smaller, lower and with rounded corners, like a card being dealt
@@ -22,13 +28,13 @@ export function ScrollStage({ children, className = "" }: { children: React.Reac
   const radius = useTransform(p, [0, 1], [48, 0]);
   const opacity = useTransform(p, [0, 0.6], [0.35, 1]);
 
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) return <div className={`${SETTLED} ${className}`}>{children}</div>;
 
   return (
     <motion.div
       ref={ref}
       style={{ scale, y, borderRadius: radius, opacity }}
-      className={`origin-top overflow-hidden will-change-transform ${className}`}
+      className={`origin-top overflow-hidden will-change-transform ${SETTLED} ${className}`}
     >
       {children}
     </motion.div>

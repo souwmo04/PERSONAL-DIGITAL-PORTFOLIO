@@ -10,7 +10,7 @@ export function Parallax({ children, amount = 60, className = "" }: { children: 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [amount, -amount]);
   return (
-    <motion.div ref={ref} style={reduce ? undefined : { y }} className={className}>
+    <motion.div ref={ref} style={reduce ? undefined : { y }} className={`motion-reduce:!transform-none ${className}`}>
       {children}
     </motion.div>
   );
