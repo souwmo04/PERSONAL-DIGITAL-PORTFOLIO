@@ -107,7 +107,9 @@ export function Experience() {
                     </span>
                   </motion.span>
 
+                  {/* Tilt is read here, so the glow and the card inherit the same angles */}
                   <motion.div
+                    {...tilt}
                     initial={{ opacity: 0, x: left ? -60 : 60, filter: "blur(10px)" }}
                     whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
                     viewport={{ once: true, margin: "0px 0px -15% 0px" }}
@@ -117,9 +119,9 @@ export function Experience() {
                     {/* Outer glow: behind the card, because the card clips its own overflow */}
                     <div
                       aria-hidden
-                      className={`pointer-events-none absolute inset-0 rounded-3xl shadow-[0_0_26px_0_color-mix(in_oklab,_var(--color-violet)_70%,_transparent),0_0_90px_-4px_var(--color-violet-deep)] ${glow}`}
+                      className={`fx-follow pointer-events-none absolute inset-0 rounded-3xl shadow-[0_0_26px_0_color-mix(in_oklab,_var(--color-violet)_70%,_transparent),0_0_90px_-4px_var(--color-violet-deep)] ${glowLevel(i, active)}`}
                     />
-                    <article {...tilt} className="fx-card group relative overflow-hidden rounded-3xl glass p-7 hover:border-violet/30">
+                    <article className="fx-card group relative overflow-hidden rounded-3xl glass p-7 hover:border-violet/30">
                       <div aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-violet/0 blur-[60px] transition-colors duration-700 group-hover:bg-violet/25" />
                       {/* Lit rim: inside the card so it tilts with it */}
                       <div
@@ -128,14 +130,14 @@ export function Experience() {
                       />
                       <div className="relative flex flex-wrap items-center gap-3">
                         <span className={`pill !text-[0.625rem] ${KIND_STYLE[t.kind] ?? ""}`}>{t.kind}</span>
-                        <span className="flex items-center gap-2 font-mono text-xs text-dim">
+                        <span className="flex items-center gap-2 font-mono text-xs text-white/85">
                           {t.period.includes("Present") || t.period === "Ongoing" ? (
                             <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
                           ) : null}
                           {t.period}
                         </span>
                       </div>
-                      <h3 className={`font-display relative mt-5 text-2xl font-semibold leading-tight ${FADE} ${i > active ? "opacity-75" : ""}`}>
+                      <h3 className="font-display relative mt-5 text-2xl font-semibold leading-tight">
                         {/* Glow copy of the title, drawn from an attribute so the text is not in the DOM twice */}
                         <span
                           aria-hidden
@@ -147,14 +149,14 @@ export function Experience() {
                       <p className="relative mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-iris">
                         {t.org}
                         {t.mode ? (
-                          <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-faint">— {t.mode}</span>
+                          <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-white/65">— {t.mode}</span>
                         ) : null}
                       </p>
-                      <p className="relative mt-4 text-[0.95rem] leading-relaxed text-dim">{t.detail}</p>
+                      <p className="relative mt-4 text-[0.95rem] leading-relaxed text-white">{t.detail}</p>
                       {t.points ? (
                         <ul className="relative mt-4 space-y-2">
                           {t.points.map((pt) => (
-                            <li key={pt} className="flex gap-2.5 text-sm leading-relaxed text-dim">
+                            <li key={pt} className="flex gap-2.5 text-sm leading-relaxed text-white">
                               <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-iris" />
                               {pt}
                             </li>
@@ -164,7 +166,7 @@ export function Experience() {
                       {t.tags?.length ? (
                         <ul className="relative mt-5 flex flex-wrap gap-2 border-t border-line pt-5" aria-label="Skills">
                           {t.tags.map((tag) => (
-                            <li key={tag} className="chip">
+                            <li key={tag} className="chip !text-white">
                               {tag}
                             </li>
                           ))}

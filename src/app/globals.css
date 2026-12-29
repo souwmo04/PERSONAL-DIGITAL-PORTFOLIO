@@ -131,6 +131,16 @@ body {
     0 0 70px -10px color-mix(in oklab, var(--color-violet-deep) 75%, transparent),
     0 34px 70px -34px color-mix(in oklab, var(--color-violet) 60%, transparent);
 }
+/* A layer behind a card that tilts and lifts with it. The parent must hold --rx and --ry. */
+.fx-follow {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    opacity 0.7s var(--ease-out-expo);
+}
+.fx-follow:has(+ .fx-card:hover) {
+  --lift: -6px;
+}
 .fx-card::before {
   content: "";
   position: absolute;
@@ -164,7 +174,8 @@ body {
   animation-play-state: running;
 }
 @media (prefers-reduced-motion: reduce) {
-  .fx-card {
+  .fx-card,
+  .fx-follow {
     transform: none !important;
   }
   .fx-card::before {
