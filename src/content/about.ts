@@ -6,7 +6,7 @@ export const about = {
     {
       label: "Foundations",
       body:
-        "I study Computer Science and Engineering at North South University in Bangladesh, and I graduate in December 2026. Before NSU I studied at Adamjee Cantonment Public School and Milestone College. My main interests are AI, machine learning, computer vision and NLP.",
+        "I graduated in Computer Science and Engineering from North South University in Bangladesh in December 2026. Before NSU I studied at Adamjee Cantonment Public School and Milestone College. My main interests are AI, machine learning, computer vision and NLP.",
     },
     {
       label: "Research",
@@ -26,7 +26,7 @@ export const about = {
   ],
   now: [
     "Researching vision-language models for dashboard understanding (DashLens)",
-    "Final year of the BSc at North South University",
+    "Preparing papers for 2027 venues, from disinformation detection to LLM safety",
     "Shipping side projects, and joining hackathons when a problem is worth a weekend",
   ],
   next:

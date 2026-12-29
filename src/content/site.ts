@@ -39,7 +39,7 @@ export const site = {
   },
 
   intro:
-    "I'm a Computer Science and Engineering undergraduate at North South University and a research assistant at the TriModal AI Lab. I'm not interested in AI only in theory: I like experimenting with models, running the research, and turning ideas into systems people can actually use.",
+    "I'm a Computer Science and Engineering graduate of North South University and a research assistant at the TriModal AI Lab. I'm not interested in AI only in theory: I like experimenting with models, running the research, and turning ideas into systems people can actually use.",
 
   description:
     "Fahim Foysal is an AI researcher and software engineer from Bangladesh working on vision-language models, multimodal AI and accessible AI systems. Research Assistant at TriModal AI Lab, North South University.",

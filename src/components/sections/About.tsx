@@ -13,7 +13,7 @@ export function About() {
     { n: publications.length, label: "ACL Anthology paper" },
     { n: achievements.length, label: "Awards & honours" },
     { n: projects.length, label: "Projects built" },
-    { n: 2026, label: "Graduating, NSU" },
+    { n: 2026, label: "Graduated, NSU" },
   ];
 
   return (

@@ -52,7 +52,7 @@ export const timeline: TimelineEntry[] = [
     kind: "leadership",
   },
   {
-    period: "Expected Dec 2026",
+    period: "Graduated Dec 2026",
     title: "BSc in Computer Science & Engineering",
     org: "North South University, Bangladesh",
     detail:
@@ -90,12 +90,11 @@ export const achievements: Achievement[] = [
     team: "Team Oblivion",
   },
   {
-    year: "2026",
-    rank: "Top 10",
-    rankNote: "Finalist",
-    event: "CyberFrames",
-    scope: "Awarded BDT 30,000",
-    team: "Team Five_step_verification",
+    year: "",
+    rank: "Champion",
+    rankNote: "1st place",
+    event: "Generative AI Hackathon with IBM Granite",
+    scope: "Organised by lablab.ai",
   },
   {
     year: "2025",
@@ -113,6 +112,21 @@ export const achievements: Achievement[] = [
     event: "NASA Space Apps Challenge",
     scope: "Barishal Region",
     team: "Team Sirius",
+  },
+  {
+    year: "2026",
+    rank: "Top 10",
+    rankNote: "Finalist",
+    event: "CyberFrames",
+    scope: "Awarded BDT 30,000",
+    team: "Team Five_step_verification",
+  },
+  {
+    year: "",
+    rank: "Top 15",
+    rankNote: "of 148 teams",
+    event: "Innovation Challenge 262 (Season 20)",
+    scope: "Capstone project · NSU ACM Student Chapter",
   },
   {
     year: "2025",
