@@ -16,6 +16,8 @@
   --color-violet-deep: #7c3aed;
   --color-iris: #c4b5fd;
   --color-aqua: #67e8f9;
+  /* Status accent only (papers under review), not a theme colour. */
+  --color-volt: #fde047;
 
   --font-sans: var(--font-geist), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -209,17 +211,88 @@ body {
     var(--color-violet-deep)
   );
 }
-/* Unlit-to-lit sign lettering (footer wordmark). */
+/* Lit neon tube lettering (footer wordmark): near-white letters, always brighter than
+   the tight violet halo and the wide, softer deep-violet one behind them. */
 .neon-sign {
-  color: color-mix(in oklab, var(--color-violet) 62%, var(--color-void));
-  filter: drop-shadow(0 0 0.08em color-mix(in oklab, var(--color-violet) 60%, transparent))
-    drop-shadow(0 0 0.4em var(--color-violet-deep));
+  background: linear-gradient(180deg, #f5f3ff 35%, var(--color-iris) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* The gradient only paints inside the box: make room for the tail of the y and the last letter. */
+  padding: 0 0.06em 0.16em 0;
+  margin-bottom: -0.16em;
+  filter: drop-shadow(0 0 0.05em color-mix(in oklab, var(--color-violet) 85%, transparent))
+    drop-shadow(0 0 0.32em color-mix(in oklab, var(--color-violet-deep) 75%, transparent));
 }
 /* Thin glowing line. */
 .neon-line {
   box-shadow:
     0 0 8px color-mix(in oklab, var(--color-violet) 90%, transparent),
     0 0 22px color-mix(in oklab, var(--color-violet-deep) 80%, transparent);
+}
+
+/* Paper rows lit from the left edge in the colour of their status: violet, or yellow while
+   under review. The hover light is its own layer, so only opacity animates. */
+.status-card {
+  --status: var(--color-violet);
+  position: relative;
+  isolation: isolate;
+  border-color: color-mix(in oklab, var(--status) 24%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--status) 9%, transparent), transparent 45%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.015));
+  box-shadow: -10px 0 32px -16px color-mix(in oklab, var(--status) 55%, transparent);
+}
+.status-card[data-status="Under review"] {
+  --status: var(--color-volt);
+}
+.status-card::before,
+.status-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.status-card::before {
+  inset: 1.1rem auto 1.1rem -2px;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--status);
+  box-shadow:
+    0 0 8px color-mix(in oklab, var(--status) 85%, transparent),
+    0 0 22px color-mix(in oklab, var(--status) 55%, transparent);
+  opacity: 0.75;
+}
+.status-card::after {
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in oklab, var(--status) 60%, transparent);
+  box-shadow:
+    -6px 0 30px -8px color-mix(in oklab, var(--status) 60%, transparent),
+    inset 18px 0 32px -22px color-mix(in oklab, var(--status) 70%, transparent);
+  opacity: 0;
+}
+.status-card:hover::before,
+.status-card:hover::after {
+  opacity: 1;
+}
+.status-card .pill {
+  color: var(--status);
+  border-color: color-mix(in oklab, var(--status) 55%, transparent);
+  background: color-mix(in oklab, var(--status) 9%, transparent);
+  box-shadow:
+    0 0 16px -4px color-mix(in oklab, var(--status) 60%, transparent),
+    inset 0 0 12px -5px color-mix(in oklab, var(--status) 45%, transparent);
+}
+.status-card .pill::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--status);
+  box-shadow: 0 0 8px 1px color-mix(in oklab, var(--status) 80%, transparent);
 }
 
 /* Loader: hidden before first paint for returning visitors; page locked while it plays. */

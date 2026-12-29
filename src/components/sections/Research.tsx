@@ -34,9 +34,12 @@ export function Research() {
             <ul className="mt-4 space-y-3">
               {manuscripts.map((m) => (
                 <Reveal as="li" key={m.title}>
-                  <div className="flex flex-col gap-3 rounded-2xl glass p-6 md:flex-row md:items-center md:justify-between md:gap-10">
+                  <div
+                    data-status={m.status}
+                    className="status-card flex flex-col gap-3 rounded-2xl glass p-6 md:flex-row md:items-center md:justify-between md:gap-10"
+                  >
                     <div>
-                      <p className="font-display text-[1.1rem] font-semibold leading-snug">{m.title}</p>
+                      <p className="font-display text-[1.1rem] font-semibold leading-snug text-white">{m.title}</p>
                       <p className="mt-2 text-sm text-dim">{m.area}</p>
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center gap-2 md:max-w-[17rem] md:flex-col md:items-end">
