@@ -71,7 +71,7 @@ export function Hero() {
           </motion.p>
           <h1 id="hero-title" className="heading-xl mt-2 text-[clamp(3rem,9vw,7.5rem)]">
             <BlurChars text="Fahim" play={ready} delay={0.2} className="block" />
-            <BlurChars text="Foysal" play={ready} delay={0.42} className="block text-gradient" />
+            <BlurChars text="Foysal" play={ready} delay={0.42} className="-mb-[0.18em] block pb-[0.18em] text-gradient neon-text" />
           </h1>
           <motion.p {...fadeIn(0.8)} className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-faint">
             a.k.a. <span className="text-iris">{site.nickname}</span>
@@ -87,7 +87,7 @@ export function Hero() {
           className="order-last mt-10 max-w-sm rounded-3xl border border-line bg-void/45 p-6 backdrop-blur-md md:absolute md:right-[var(--gutter)] md:top-[36%] md:order-none md:mt-0"
         >
           <StatusIndicator />
-          <p className="mt-5 text-[0.98rem] leading-relaxed text-dim">{site.intro.split(". ").slice(0, 2).join(". ")}.</p>
+          <p className="mt-5 text-[0.98rem] leading-relaxed text-dim">{site.intro.split(". ").slice(0, 2).join(". ").replace(/\.$/, "")}.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <MagneticButton href="#work">
               View selected work <ArrowDown aria-hidden className="size-4" />
