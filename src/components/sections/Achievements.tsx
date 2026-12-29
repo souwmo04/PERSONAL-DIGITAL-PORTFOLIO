@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Award, BookOpen, Rocket, ShieldCheck, Star } from "lucide-react";
+import { ArrowUpRight, Award, BookOpen, Rocket, Sparkles, Star } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { FxCard } from "@/components/ui/FxCard";
 import { achievements } from "@/content/experience";
 
-const icons = [Rocket, ShieldCheck, BookOpen, Award];
+const icons = [Rocket, Sparkles, BookOpen, Award];
 
 export function Achievements() {
   const featured = achievements.slice(0, 4);
