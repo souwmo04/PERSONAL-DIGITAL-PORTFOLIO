@@ -89,8 +89,58 @@ export const projects: Project[] = [
     links: { github: "https://github.com/souwmo04/Couple-Care-AI-Rag-Model" },
   },
   {
-    slug: "hishab-rakho",
+    slug: "air-luthier",
     index: "03",
+    title: "Air Luthier",
+    tagline: "Draw a string in mid-air. Then play it.",
+    description:
+      "A browser instrument you build and play with your hands. Pinch and drag in front of a webcam to draw a string, then flick a finger through it to hear it. The camera video never leaves your device.",
+    kind: "Computer vision",
+    category: "Applied AI",
+    featured: true,
+    year: "2026",
+    areas: ["Computer Vision", "Hand tracking", "Human-computer interaction", "Audio synthesis", "Privacy"],
+    problem:
+      "A webcam sees hands late, shakily and sometimes not at all. An instrument can't work that way: it has to tell a real pluck from a hand passing by, and answer at once.",
+    approach: [
+      "MediaPipe finds 21 points on each hand in a background thread. It is the only pretrained part; the rest is written in this project.",
+      "A One Euro filter removes jitter, each hand is moved ahead by its own measured speed to hide delay, and dim video is brightened before detection.",
+      "A pinch is confirmed with two thresholds and a short hold time. A ten-second calibration fits it to the player's own hand.",
+      "A pluck is a crossing test on the fingertip's path between frames, so quick flicks between two frames still count.",
+      "Each string moves by the one-dimensional wave equation and sounds through Karplus-Strong synthesis. Longer strings sound lower, as on a real instrument.",
+    ],
+    pipeline: [
+      { label: "See", detail: "Webcam, brightened if dim" },
+      { label: "Track", detail: "21 points per hand" },
+      { label: "Steady", detail: "One Euro filter + prediction" },
+      { label: "Detect", detail: "Pinch and pluck tests" },
+      { label: "Play", detail: "Karplus-Strong sound" },
+    ],
+    features: [
+      { title: "Build", detail: "Draw strings with one hand or two, then move or delete them. A mouse works too." },
+      { title: "Play", detail: "Guitar, harp, bass, bells and drums, in any key and four scales." },
+      { title: "Record", detail: "Replay a performance, share it as a link or export a video." },
+      { title: "Learn", detail: "Three songs with timing scores." },
+    ],
+    evaluation:
+      "54 automated tests pass. A built-in vision lab compares a from-scratch Lucas-Kanade tracker with MediaPipe, tests tracking in simulated poor light and at a distance, and trains a gesture model in the browser. Results depend on the camera, light and computer, so no single accuracy figure is claimed here.",
+    stack: ["TypeScript", "React 19", "MediaPipe", "Web Audio", "Canvas", "Vite", "Vitest"],
+    cover: { src: "/projects/air-luthier/studio.webp", alt: "Air Luthier studio with five glowing strings vibrating and throwing sparks", width: 1280, height: 800 },
+    screenshots: [
+      { src: "/projects/air-luthier/studio.webp", alt: "The studio page with five vibrating strings and the instrument, key and scale controls", width: 1280, height: 800, caption: "Studio, shown in mouse mode" },
+      { src: "/projects/air-luthier/hand.webp", alt: "A tracked hand drawn as 21 joined points, pinching to draw a new string", width: 640, height: 432, caption: "Hand tracking: a pinch draws a string (camera picture hidden)" },
+      { src: "/projects/air-luthier/play.webp", alt: "Glowing strings shaking and throwing sparks as they are swept", width: 720, height: 405, caption: "Sweeping across the strings" },
+      { src: "/projects/air-luthier/lab.webp", alt: "The vision lab page with its tracker comparison and low-light tests", width: 1264, height: 790, caption: "Vision lab" },
+    ],
+    links: {
+      github: "https://github.com/souwmo04/Air-luthier",
+      demo: "https://souwmo04.github.io/Air-luthier/",
+      demoLabel: "Play it live",
+    },
+  },
+  {
+    slug: "hishab-rakho",
+    index: "04",
     title: "Hishab Rakho",
     tagline: "Your money, written down. হিসাব রাখো।",
     description:
@@ -134,7 +184,7 @@ export const projects: Project[] = [
   },
   {
     slug: "scanly",
-    index: "04",
+    index: "05",
     title: "Scanly",
     tagline: "A free, offline document scanner with Bangla-English OCR.",
     description:
@@ -167,7 +217,7 @@ export const projects: Project[] = [
   },
   {
     slug: "flameguard-ai",
-    index: "05",
+    index: "06",
     title: "FlameGuard AI",
     tagline: "Fire-safety intelligence from NASA microgravity combustion experiments.",
     description:
@@ -204,7 +254,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biteatlas",
-    index: "06",
+    index: "07",
     title: "BiteAtlas",
     tagline: "How much of Dhaka have you tasted?",
     description:
@@ -239,7 +289,7 @@ export const projects: Project[] = [
   },
   {
     slug: "volcanic-mdp-explorer",
-    index: "07",
+    index: "08",
     title: "Volcanic Terrain Explorer",
     tagline: "Teaching a rover when a risk is worth taking.",
     description:
@@ -284,7 +334,7 @@ export const projects: Project[] = [
   },
   {
     slug: "meditalk-ai",
-    index: "08",
+    index: "09",
     title: "Meditalk AI",
     tagline: "A medical pre-diagnosis assistant you can talk to.",
     description:
@@ -313,13 +363,14 @@ export const projects: Project[] = [
   },
   {
     slug: "weatherlens",
-    index: "09",
+    index: "10",
     title: "WeatherLens",
     tagline: "Weather, understood.",
     description:
       "An AI weather companion that turns raw forecasts into decisions: what to carry, what to wear, whether you can travel, all drawn as a living, illustrated city.",
     kind: "Web app",
     category: "Applied AI",
+    featured: true,
     areas: ["Grounded AI", "Data products", "Frontend craft"],
     problem:
       "Weather apps show numbers and leave the thinking to you. Forecast models also smooth over local effects like Dhaka's haze.",
@@ -335,7 +386,7 @@ export const projects: Project[] = [
   },
   {
     slug: "speech-accent-recognition",
-    index: "10",
+    index: "11",
     title: "Speech Accent Recognition",
     tagline: "Which region is this speaker from?",
     description:
@@ -363,7 +414,7 @@ export const projects: Project[] = [
   },
   {
     slug: "spectralusc",
-    index: "11",
+    index: "12",
     title: "SpectraLUSC",
     tagline: "An Efficient Hyperspectral Deep Learning Framework for Pixel-Level Lung Tumor Classification",
     description: "Research manuscript on pixel-level classification of lung squamous cell carcinoma in hyperspectral images. Submitted to QPAIN 2027 and under review.",
@@ -376,7 +427,7 @@ export const projects: Project[] = [
   },
   {
     slug: "meeting-automation-agent",
-    index: "12",
+    index: "13",
     title: "Meeting Automation Agent",
     tagline: "Join the meeting, take the notes, write the report.",
     description:
@@ -395,7 +446,7 @@ export const projects: Project[] = [
   },
   {
     slug: "car-buying-javafx",
-    index: "13",
+    index: "14",
     title: "Car Buying Platform",
     tagline: "A JavaFX desktop storefront for cars.",
     description:
